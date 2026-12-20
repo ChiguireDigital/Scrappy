@@ -1,0 +1,17 @@
+# Scrappy
+
+Lightweight personal data exporter.
+
+## Run locally
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+playwright install chromium
+uvicorn app:app --reload
+```
+
+Open `http://127.0.0.1:8000`.
+
+The scraper uses a fresh, non-persistent headless browser context for every job. It does not reuse Chrome profiles, cookies, credentials, or login sessions.

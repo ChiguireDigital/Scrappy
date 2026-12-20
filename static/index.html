@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scrappy</title>
+<style>body{font:16px system-ui;max-width:520px;margin:12vh auto;padding:0 20px;color:#202124}input,button{font:inherit;padding:10px;margin-top:8px}input{width:100%;box-sizing:border-box}button{cursor:pointer}.bar{height:10px;background:#eee;margin-top:20px}.fill{height:100%;width:0;background:#555;transition:.2s}#status{margin-top:12px;color:#666}</style>
+<h1>Scrappy</h1>
+<p>Lightweight personal data exporter.</p>
+<label>Username</label><input id="user" placeholder="Username">
+<button id="go">Export CSV</button><div class="bar"><div class="fill" id="fill"></div></div><div id="status">Ready</div>
+<script>
+const user=document.querySelector('#user'),go=document.querySelector('#go'),status=document.querySelector('#status'),fill=document.querySelector('#fill');
+go.onclick=async()=>{if(!user.value.trim())return;go.disabled=true;status.textContent='Preparing...';fill.style.width='20%';
+try{const r=await fetch('/api/export',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:user.value.trim()})});if(!r.ok)throw Error(await r.text());const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='export.csv';a.click();status.textContent='Done';fill.style.width='100%'}catch(e){status.textContent='Error: '+e.message;fill.style.width='0'}finally{go.disabled=false}};
+</script>

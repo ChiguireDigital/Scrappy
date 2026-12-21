@@ -2,6 +2,12 @@
 
 Lightweight personal data exporter.
 
+## Descargar
+
+[Descargar Scrappy portable (Windows)](https://github.com/ChiguireDigital/Scrappy/releases/download/v1.0.0/Scrappy-portable.zip)
+
+Descomprime el ZIP y abre `Scrappy/Scrappy.exe`. No requiere Python instalado.
+
 ## Run locally
 
 ```bash
